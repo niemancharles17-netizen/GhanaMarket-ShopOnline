@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>GhanaMarket - Online Shopping</title>
+
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+ <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+            font-family: 'Poppins', Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    header {
+      background: linear-gradient(135deg, #006b31, #00a050);
+      color: white;
+      padding: 20px;
+     box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 500px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 15px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .cart-button {
+      background: #ffcc00;
+      color: #222;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .cart-button:hover {
+      background: #e6b800;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+     background: linear-gradient(135deg, #e6f5ec, #fff8d6);
+      padding: 30px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      color: #00843d;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #666;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+    }
+
+    .product {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      transition: transform 0.2s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+    }
+
+    .product img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-info {
+      padding: 18px;
+    }
+
+    .product-info h3 {
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .product-info p {
+      color: #777;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 22px;
+      font-weight: bold;
+      color: #00843d;
+      margin-bottom: 15px;
+      letter-spacing: 0.3px;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+background: #ffcc00;
+      color: #222;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .add-btn:hover {
+      background: #e6b800;
+    }
+
+    #cart {
+      display: none;
+      background: white;
+      margin-top: 35px;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    #cart h2 {
+      color: #00843d;
+      margin-bottom: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .cart-item-price {
+      color: #00843d;
+      font-weight: bold;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quantity-controls button {
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 4px;
+      background: #00843d;
+      color: white;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .quantity-controls button:hover {
+      background: #006b31;
+    }
+
+    .quantity {
+      min-width: 25px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .remove-btn {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .remove-btn:hover {
+      background: #b02a37;
+    }
+
+    .cart-summary {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 2px solid #00843d;
+    }
+
+    .checkout {
+      margin-top: 15px;
+      background: #ffcc00;
+      color: #222;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .checkout:hover {
+      background: #e6b800;
+    }
+
+    .empty-message {
+      color: #777;
+      padding: 15px 0;
+    }
+
+    .no-results {
+      text-align: center;
+      color: #777;
+      padding: 30px;
+      display: none;
+    }
+
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: 50px;
+    }
+
+    footer p {
+      margin: 5px;
+    }
+
+    @media (max-width: 700px) {
+      .header-content {
+        flex-direction: column;
+      }
+
+      .search-box {
+        width: 100%;
+      }
+
+      .cart-button {
+        width: 100%;
+      }
+
+      .cart-item {
+        flex-wrap: wrap;
+      }
+
+      .quantity-controls {
+        order: 3;
+      }
+
+      .remove-btn {
+        order: 4;
+      }
+    }
+     /* SELLER DASHBOARD LOOK */
+    #sellerDashboard {
+            background: linear-gradient(rgba(238, 243, 249, 0.88), rgba(255, 255, 255, 0.92)), url('dashboard-bg.jpg') center / cover no-repeat !important;
+      border: 1px solid #d5deea;
+      box-shadow: 0 4px 15px rgba(30, 95, 168, 0.12);
+    }
+
+    #sellerDashboard h2 {
+      color: #1e5fa8;
+      margin-bottom: 15px;
+    }
+
+    #sellerDashboard h3 {
+      color: #44546a;
+      margin: 20px 0 10px;
+    }
+
+    #sellerDashboard input,
+    #sellerDashboard textarea {
+      background: #f7f9fc;
+      border: 1px solid #c5d0de;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    #sellerDashboard textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    #sellerDashboard button[onclick="addProduct()"] {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1e5fa8, #3b82c4);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #sellerDashboard button[onclick="addProduct()"]:hover {
+      background: linear-gradient(135deg, #174a85, #2f6fae);
+    }
+ </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-content">
+
+      <div class="logo">
+        🇬🇭 GhanaMarket
+      </div>
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="search"
+          placeholder="Search products..."
+          oninput="searchProducts()"
+        >
+      </div>
+
+      <button class="cart-button" onclick="toggleCart()">
+        🛒 Cart (<span id="cartCount">0</span>)
+      </button>
+            <button id="sellBtn" class="cart-button" type="button" onclick="showSellerLogin()">Sell on GhanaMarket</button>
+    </div>
+  </header>
+
+<!-- SELLER ACCOUNT SECTION -->
+<section id="sellerAuth" style="display:none; max-width:500px; margin:30px auto; padding:20px; background:white; border-radius:10px;">
+    <h2>Seller Account</h2>
+    <p>Create an account or log in to sell on GhanaMarket.</p>
+
+    <input type="email" id="sellerEmail" placeholder="Email address" style="width:100%; padding:12px; margin:8px 0;">
+
+    <input type="password" id="sellerPassword" placeholder="Password" style="width:100%; padding:12px; margin:8px 0;">
+
+    <button type="button" onclick="sellerSignUp()">Create Account</button>
+
+    <button type="button" onclick="sellerLogin()">Log In</button>
+<button type="button" onclick="sendResetEmail()">Forgot Password?</button>
+    <p id="sellerAuthMessage"></p>
+</section>
+
+<!-- SELLER DASHBOARD -->
+<section id="sellerDashboard" style="display:none; max-width:600px; margin:30px auto; padding:20px; background:white; border-radius:10px;">
+
+    <h2>🛍️ Seller Dashboard</h2>
+<button type="button" onclick="sellerLogout()" style="background:#cc0000; color:white; padding:12px; border:none; border-radius:5px;">
+    Log Out
+</button>
+    <h3>Add a New Product</h3>
+
+    <input type="text" id="productName" placeholder="Product name" style="width:100%; padding:12px; margin:8px 0;">
+
+    <textarea id="productDescription" placeholder="Product description" style="width:100%; padding:12px; margin:8px 0;"></textarea>
+
+    <input type="number" id="productPrice" placeholder="Price in GH₵" min="0.01" step="0.01" style="width:100%; padding:12px; margin:8px 0;">
+<input type="file" id="productImage" accept="image/*">
+
+    <button type="button" onclick="addProduct()">Submit Product</button>
+
+    <p id="productMessage"></p>
+
+</section>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+
+    <div class="hero">
+      <h1>Welcome to GhanaMarket</h1>
+      <p>Shop quality products at affordable prices.</p>
+    </div>
+
+
+    <!-- PRODUCTS -->
+    <div class="products" id="products">
+
+
+      <!-- WIRELESS HEADPHONES -->
+      <div class="product" data-name="Wireless Headphones">
+
+        <img
+          src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
+          alt="Wireless Headphones"
+        >
+
+        <div class="product-info">
+
+          <h3>Wireless Headphones</h3>
+
+          <p>
+            High-quality wireless headphones with clear sound
+            and comfortable ear cushions.
+          </p>
+
+          <div class="price">
+            GH₵ 350
+          </div>
+
+          <button
+            class="add-btn"
+            onclick="addToCart('Wireless Headphones', 350)"
+          >
+            Add to Cart
+          </button>
+
+        </div>
+      </div>
+
+
+      <!-- SMART WATCH -->
+      <div class="product" data-name="Smart Watch">
+
+        <img
+          src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80"
+          alt="Smart Watch"
+        >
+
+        <div class="product-info">
+
+          <h3>Smart Watch</h3>
+
+          <p>
+            Modern smartwatch for your everyday activities.
+          </p>
+
+          <div class="price">
+            GH₵ 500
+          </div>
+
+          <button
+            class="add-btn"
+            onclick="addToCart('Smart Watch', 500)"
+          >
+            Add to Cart
+          </button>
+
+        </div>
+      </div>
+
+
+      <!-- SNEAKERS -->
+      <div class="product" data-name="Sneakers">
+
+        <img
+          src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80"
+          alt="Sneakers"
+        >
+
+        <div class="product-info">
+
+          <h3>Premium Sneakers</h3>
+
+          <p>
+            Comfortable sneakers for casual everyday wear.
+          </p>
+
+          <div class="price">
+            GH₵ 450
+          </div>
+
+          <button
+            class="add-btn"
+            onclick="addToCart('Premium Sneakers', 450)"
+          >
+            Add to Cart
+          </button>
+
+        </div>
+      </div>
+
+
+      <!-- BACKPACK -->
+      <div class="product" data-name="Backpack">
+
+        <img
+          src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80"
+          alt="Backpack"
+        >
+
+        <div class="product-info">
+
+          <h3>Travel Backpack</h3>
+
+          <p>
+            Strong and stylish backpack for school or travel.
+          </p>
+
+          <div class="price">
+            GH₵ 280
+          </div>
+
+          <button
+            class="add-btn"
+            onclick="addToCart('Travel Backpack', 280)"
+          >
+            Add to Cart
+          </button>
+
+        </div>
+      </div>
+
+
+    </div>
+
+
+    <div class="no-results" id="noResults">
+      No products found.
+    </div>
+
+
+    <!-- CART -->
+    <div id="cart">
+
+      <h2>🛒 Your Cart</h2>
+
+      <div id="cartItems">
+        <p class="empty-message">
+          Your cart is empty.
+        </p>
+      </div>
+
+      <div class="cart-summary">
+
+        <h3>
+          Total:
+          GH₵ <span id="cartTotal">0</span>
+        </h3>
+
+        <button class="checkout" onclick="checkout()">
+          Proceed to Checkout
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <p>
+      © 2026 GhanaMarket. All rights reserved.
+    </p>
+
+    <p>
+      Shop online with GhanaMarket.
+    </p>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+   const SUPABASE_URL = 'https://pwazohlcvedsqihdvfrn.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_WRB3Hq7o0t_TeqQvrdkD_w_WBk-3wt1';
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+); 
+// DETECT PASSWORD RECOVERY
+supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY") {
+        document.getElementById("passwordResetSection").style.display = "block";
+
+        const sellerAuth = document.getElementById("sellerAuth");
+        if (sellerAuth) {
+            sellerAuth.style.display = "none";
+        }
+
+        const sellerDashboard = document.getElementById("sellerDashboard");
+        if (sellerDashboard) {
+            sellerDashboard.style.display = "none";
+        }
+
+        const adminDashboard = document.getElementById("adminDashboard");
+        if (adminDashboard) {
+            adminDashboard.style.display = "none";
+        }
+    }
+});
+let cart = [];
+
+
+    /*
+      ADD PRODUCT TO CART
+    */
+    function addToCart(name, price) {
+
+      const existingItem = cart.find(
+        item => item.name === name
+      );
+
+      if (existingItem) {
+
+        existingItem.quantity++;
+
+      } else {
+
+        cart.push({
+          name: name,
+          price: price,
+          quantity: 1
+        });
+
+      }
+
+      updateCart();
+
+
+    }
+
+
+    /*
+      UPDATE CART
+    */
+    function updateCart() {
+
+      const cartCount =
+        document.getElementById("cartCount");
+
+      const cartTotal =
+        document.getElementById("cartTotal");
+
+      const cartItems =
+        document.getElementById("cartItems");
+
+
+      /*
+        Calculate number of products
+      */
+      let itemCount = 0;
+
+      cart.forEach(function(item) {
+
+        itemCount += item.quantity;
+
+      });
+
+
+      /*
+        Calculate total price
+      */
+      let total = 0;
+
+      cart.forEach(function(item) {
+
+        total += item.price * item.quantity;
+
+      });
+
+
+      cartCount.textContent = itemCount;
+
+      cartTotal.textContent = total;
+
+
+      /*
+        Empty cart
+      */
+      if (cart.length === 0) {
+
+        cartItems.innerHTML =
+          '<p class="empty-message">Your cart is empty.</p>';
+
+        return;
+
+      }
+
+
+      /*
+        Clear cart
+      */
+      cartItems.innerHTML = "";
+
+
+      /*
+        Display each cart item
+      */
+      cart.forEach(function(item, index) {
+
+        const div =
+          document.createElement("div");
+
+        div.className = "cart-item";
+
+
+        div.innerHTML = `
+
+          <div class="cart-item-info">
+
+            <div class="cart-item-name">
+              ${escapeHTML(item.name)}
+            </div>
+
+            <div class="cart-item-price">
+              GH₵ ${item.price} each
+            </div>
+
+          </div>
+
+
+          <div class="quantity-controls">
+
+            <button onclick="decreaseQuantity(${index})">
+              −
+            </button>
+
+            <span class="quantity">
+              ${item.quantity}
+            </span>
+
+            <button onclick="increaseQuantity(${index})">
+              +
+            </button>
+
+          </div>
+
+
+          <strong>
+            GH₵ ${item.price * item.quantity}
+          </strong>
+
+
+          <button
+            class="remove-btn"
+            onclick="removeFromCart(${index})"
+          >
+            Remove
+          </button>
+
+        `;
+
+
+        cartItems.appendChild(div);
+
+      });
+
+    }
+
+
+    /*
+      INCREASE QUANTITY
+    */
+    function increaseQuantity(index) {
+
+      cart[index].quantity++;
+
+      updateCart();
+
+    }
+
+
+    /*
+      DECREASE QUANTITY
+    */
+    function decreaseQuantity(index) {
+
+      if (cart[index].quantity > 1) {
+
+        cart[index].quantity--;
+
+      } else {
+
+        cart.splice(index, 1);
+
+      }
+
+      updateCart();
+
+    }
+
+
+    /*
+      REMOVE PRODUCT
+    */
+    function removeFromCart(index) {
+
+      const productName =
+        cart[index].name;
+
+      cart.splice(index, 1);
+
+      updateCart();
+
+      alert(productName + " has been removed from your cart.");
+
+    }
+
+
+    /*
+      SHOW / HIDE CART
+    */
+    function toggleCart() {
+
+  const cartBox = document.getElementById("cart");
+
+  if (cartBox.style.display === "none" || cartBox.style.display === "") {
+    cartBox.style.display = "block";
+
+    cartBox.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  } else {
+
+    cartBox.style.display = "none";
+
+  }
+
+}
+
+
+    /*
+      SEARCH PRODUCTS
+    */
+  // LOAD APPROVED PRODUCTS FROM SUPABASE
+async function loadProducts() {
+    const container = document.getElementById("products");
+
+    const { data, error } = await supabaseClient
+        .from("products")
+        .select("*")
+        .eq("status", "approved")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("Product loading error:", error);
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        return;
+    }
+
+    container.innerHTML = "";
+
+    data.forEach(function(product) {
+        const card = document.createElement("div");
+        card.className = "product";
+        card.dataset.name = product.name;
+
+        const image = document.createElement("img");
+        image.src = product.image_url || "";
+        image.alt = product.name;
+
+        const info = document.createElement("div");
+        info.className = "product-info";
+
+        const title = document.createElement("h3");
+        title.textContent = product.name;
+
+        const description = document.createElement("p");
+        description.textContent = product.description || "";
+
+        const price = document.createElement("div");
+        price.className = "price";
+        price.textContent = "GH₵ " + Number(product.price || 0);
+
+        const button = document.createElement("button");
+        button.className = "add-btn";
+        button.textContent = "Add to Cart";
+
+        button.onclick = function() {
+            addToCart(product.name, Number(product.price || 0));
+        };
+
+        info.appendChild(title);
+        info.appendChild(description);
+        info.appendChild(price);
+        info.appendChild(button);
+
+        card.appendChild(image);
+        card.appendChild(info);
+
+        container.appendChild(card);
+    });
+
+    searchProducts();
+}
+// SELLER REGISTRATION
+async function sellerSignUp() {
+    const email = document.getElementById("sellerEmail").value.trim();
+    const password = document.getElementById("sellerPassword").value;
+    const message = document.getElementById("sellerAuthMessage");
+
+    if (!email || !password) {
+        message.textContent = "Enter your email and password.";
+        return;
+    }
+
+    if (password.length < 6) {
+        message.textContent = "Password must be at least 6 characters.";
+        return;
+    }
+
+    const { data, error } = await supabaseClient.auth.signUp({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    message.textContent = data.session
+        ? "Account created successfully!"
+        : "Account created! Check your email to confirm your account.";
+}
+
+// SELLER LOGIN
+async function sellerLogin() {
+    const email = document.getElementById("sellerEmail").value.trim();
+    const password = document.getElementById("sellerPassword").value;
+    const message = document.getElementById("sellerAuthMessage");
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    message.textContent = "Login successful!";
+const { data: isAdmin, error: adminCheckError } = await supabaseClient.rpc("is_admin");
+
+if (adminCheckError) {
+    message.textContent = "Unable to verify account permissions.";
+    return;
+}
+
+if (isAdmin) {
+    document.getElementById("adminDashboard").style.display = "block";
+loadAdminProducts();
+} else {
+    document.getElementById("sellerDashboard").style.display = "block";
+}
+
+document.getElementById("sellerAuth").style.display = "none";
+document.getElementById("sellBtn").style.display = "none";
+}
+// SELLER PRODUCT SUBMISSION
+// SELLER LOGOUT
+async function sellerLogout() {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert(error.message);
+        return;
+    }
+
+    document.getElementById("sellerDashboard").style.display = "none";
+    document.getElementById("sellerAuth").style.display = "none";
+    document.getElementById("sellBtn").style.display = "";
+    document.getElementById("sellerEmail").value = "";
+    document.getElementById("sellerPassword").value = "";
+
+    alert("You have logged out successfully.");
+}
+async function addProduct() {
+    const message = document.getElementById("productMessage");
+
+    const name = document.getElementById("productName").value.trim();
+    const description = document.getElementById("productDescription").value.trim();
+    const price = Number(document.getElementById("productPrice").value);
+    const imageFile = document.getElementById("productImage").files[0];
+    if (!name || !description || !price || price <= 0 || !imageFile) {
+        message.textContent = "Please complete all product fields.";
+        return;
+    }
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        message.textContent = "Please log in before submitting a product.";
+        return;
+    }
+
+   // UPLOAD PRODUCT IMAGE
+const filePath = `${user.id}/${Date.now()}-${imageFile.name}`;
+
+const { error: uploadError } = await supabaseClient
+    .storage
+    .from("product-images")
+    .upload(filePath, imageFile);
+
+if (uploadError) {
+    message.textContent = uploadError.message;
+    return;
+}
+
+const { data: imageData } = supabaseClient
+    .storage
+    .from("product-images")
+    .getPublicUrl(filePath);
+
+const image_url = imageData.publicUrl; 
+const { error } = await supabaseClient
+        .from("products")
+        .insert([{
+            name: name,
+            description: description,
+            price: price,
+            image_url: image_url,
+            seller_id: user.id
+        }]);
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    message.textContent = "Product submitted! Waiting for admin approval.";
+
+    document.getElementById("productName").value = "";
+    document.getElementById("productDescription").value = "";
+    document.getElementById("productPrice").value = "";
+    document.getElementById("productImage").value = "";
+}
+loadProducts();
+checkExistingLogin();
+  function searchProducts() {
+
+      const search =
+        document
+          .getElementById("search")
+          .value
+          .toLowerCase()
+          .trim();
+
+
+      const products =
+        document.querySelectorAll(".product");
+
+
+      const noResults =
+        document.getElementById("noResults");
+
+
+      let visibleProducts = 0;
+
+
+      products.forEach(function(product) {
+
+        const name =
+          product
+            .getAttribute("data-name")
+            .toLowerCase();
+
+
+        if (name.includes(search)) {
+
+          product.style.display = "";
+
+          visibleProducts++;
+
+        } else {
+
+          product.style.display = "none";
+
+        }
+
+      });
+
+
+      /*
+        Show "No products found"
+      */
+      if (visibleProducts === 0) {
+
+        noResults.style.display = "block";
+
+      } else {
+
+        noResults.style.display = "none";
+
+      }
+
+    }
+
+
+    /*
+      CHECKOUT
+    */
+function checkout() {
+  if (cart.length === 0) {
+    alert("Your cart is empty. Please add a product first.");
+    return;
+  }
+
+  let total = 0;
+  let orderDetails = "";
+
+  cart.forEach(function(item) {
+    total += item.price * item.quantity;
+
+    orderDetails +=
+      item.name +
+      " x" +
+      item.quantity +
+      " = GH₵ " +
+      (item.price * item.quantity) +
+      "\n";
+  });
+
+  const checkoutBox = document.createElement("div");
+
+  checkoutBox.style.position = "fixed";
+  checkoutBox.style.top = "0";
+  checkoutBox.style.left = "0";
+  checkoutBox.style.width = "100%";
+  checkoutBox.style.height = "100%";
+  checkoutBox.style.background = "rgba(0,0,0,0.6)";
+  checkoutBox.style.display = "flex";
+  checkoutBox.style.alignItems = "center";
+  checkoutBox.style.justifyContent = "center";
+  checkoutBox.style.zIndex = "9999";
+  checkoutBox.style.padding = "20px";
+
+  checkoutBox.innerHTML = `
+    <div style="
+      background:white;
+      width:100%;
+      max-width:500px;
+      max-height:90vh;
+      overflow-y:auto;
+      border-radius:15px;
+      padding:25px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    ">
+
+      <h2 style="margin-bottom:8px;">🛒 GhanaMarket Checkout</h2>
+
+      <p style="color:#666; margin-bottom:20px;">
+        Please enter your delivery details.
+      </p>
+
+      <label>Full Name</label>
+      <input id="checkoutName" type="text"
+        placeholder="Enter your full name"
+        style="width:100%; padding:13px; margin:7px 0 15px; border:1px solid #ccc; border-radius:8px;">
+
+      <label>Phone Number</label>
+      <input id="checkoutPhone" type="tel"
+        placeholder="Enter your phone number"
+        style="width:100%; padding:13px; margin:7px 0 15px; border:1px solid #ccc; border-radius:8px;">
+
+      <label>Delivery Location</label>
+      <textarea id="checkoutLocation"
+        placeholder="Enter your delivery address or location"
+        rows="3"
+        style="width:100%; padding:13px; margin:7px 0 15px; border:1px solid #ccc; border-radius:8px; resize:none;"></textarea>
+
+      <div style="
+        background:#f5f5f5;
+        padding:15px;
+        border-radius:10px;
+        margin:15px 0;
+      ">
+        <h3>Order Summary</h3>
+
+        <p style="white-space:pre-line; margin-top:10px;">
+          ${escapeHTML(orderDetails)}
+        </p>
+
+        <hr style="margin:12px 0;">
+
+        <strong style="font-size:18px;">
+          Total: GH₵ ${total}
+        </strong>
+      </div>
+
+      <button id="placeOrderBtn"
+        style="
+          width:100%;
+          padding:14px;
+          border:none;
+          border-radius:8px;
+          background:#25D366;
+          color:white;
+          font-size:16px;
+          font-weight:bold;
+          cursor:pointer;
+        ">
+        📱 Place Order on WhatsApp
+      </button>
+
+      <button id="cancelCheckoutBtn"
+        style="
+          width:100%;
+          padding:12px;
+          margin-top:10px;
+          border:1px solid #ccc;
+          border-radius:8px;
+          background:white;
+          cursor:pointer;
+        ">
+        Cancel
+      </button>
+
+    </div>
+  `;
+
+  document.body.appendChild(checkoutBox);
+
+  document.getElementById("cancelCheckoutBtn").onclick = function() {
+    checkoutBox.remove();
+  };
+
+  document.getElementById("placeOrderBtn").onclick = function() {
+    const customerName =
+      document.getElementById("checkoutName").value.trim();
+
+    const phone =
+      document.getElementById("checkoutPhone").value.trim();
+
+    const location =
+      document.getElementById("checkoutLocation").value.trim();
+
+    if (!customerName || !phone || !location) {
+showNotice("Please complete all delivery details.");
+      return;
+    }
+
+    const message =
+      "🛍️ GHANAMARKET ORDER\n\n" +
+      "👤 Customer: " + customerName + "\n" +
+      "📞 Phone: " + phone + "\n" +
+      "📍 Delivery: " + location + "\n\n" +
+      "🧾 ORDER DETAILS\n" +
+      "--------------------\n" +
+      orderDetails +
+      "\n💰 TOTAL: GH₵ " + total +
+      "\n\nThank you for shopping with GhanaMarket! 🙏";
+
+    const whatsappURL =
+      "https://wa.me/233599781458?text=" +
+      encodeURIComponent(message);
+
+    window.location.href = whatsappURL;
+  };
+}
+
+    /*
+/*
+  MODERN GHANAMARKET NOTIFICATION
+*/
+function showNotice(message) {
+  const notice = document.createElement("div");
+
+  notice.style.position = "fixed";
+  notice.style.top = "25px";
+  notice.style.left = "50%";
+  notice.style.transform = "translateX(-50%)";
+  notice.style.width = "90%";
+  notice.style.maxWidth = "420px";
+  notice.style.background = "#ffffff";
+  notice.style.color = "#222222";
+  notice.style.padding = "20px";
+  notice.style.borderRadius = "14px";
+  notice.style.boxShadow = "0 8px 30px rgba(0,0,0,0.2)";
+  notice.style.borderLeft = "6px solid #00843d";
+  notice.style.zIndex = "10000";
+  notice.style.fontFamily = "Arial, sans-serif";
+  notice.style.display = "flex";
+  notice.style.alignItems = "center";
+  notice.style.gap = "12px";
+
+  notice.innerHTML = `
+    <div style="
+      width:36px;
+      height:36px;
+      min-width:36px;
+      border-radius:50%;
+      background:#e6f5ec;
+      color:#00843d;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:22px;
+      font-weight:bold;
+    ">!</div>
+
+    <div style="flex:1;">
+      <strong style="display:block; margin-bottom:5px; color:#00843d;">
+        GhanaMarket
+      </strong>
+      <span></span>
+    </div>
+
+    <button type="button" aria-label="Close notification" style="
+      border:none;
+      background:transparent;
+      color:#777;
+      font-size:22px;
+      cursor:pointer;
+    ">&times;</button>
+  `;
+
+  notice.querySelector("span").textContent = message;
+
+  notice.querySelector("button").onclick = function() {
+    notice.remove();
+  };
+
+  document.body.appendChild(notice);
+
+  setTimeout(function() {
+    notice.remove();
+  }, 4000);
+}
+// GHANAMARKET ADMIN FUNCTIONS
+
+async function loadAdminProducts() {
+    const list = document.getElementById("adminProductList");
+    list.textContent = "Loading products...";
+
+    const { data, error } = await supabaseClient
+        .from("products")
+        .select("id, name, description, price, image_url, status");
+
+    if (error) {
+        list.textContent = "Error loading products: " + error.message;
+        return;
+    }
+
+    document.getElementById("adminTotalProducts").textContent = data.length;
+
+    document.getElementById("adminPendingProducts").textContent =
+        data.filter(p => p.status === "pending").length;
+
+    document.getElementById("adminApprovedProducts").textContent =
+        data.filter(p => p.status === "approved").length;
+
+    list.innerHTML = "";
+
+    data.forEach(product => {
+        const card = document.createElement("div");
+        card.style.cssText =
+            "padding:15px;margin:15px 0;border:1px solid #ddd;border-radius:10px;";
+
+        const title = document.createElement("h3");
+        title.textContent = product.name;
+
+        const description = document.createElement("p");
+        description.textContent = product.description;
+
+        const price = document.createElement("p");
+        price.textContent = "GH₵ " + product.price;
+
+        const status = document.createElement("p");
+        status.textContent = "Status: " + product.status;
+
+        card.append(title, description, price, status);
+if (product.status === "pending") {
+    const approveBtn = document.createElement("button");
+    approveBtn.textContent = "✓ Approve";
+    approveBtn.style.cssText = "background:#00843d;color:white;padding:10px 15px;border:0;border-radius:6px;margin:5px;";
+
+    approveBtn.onclick = () => approveProduct(product.id);
+
+    const rejectBtn = document.createElement("button");
+    rejectBtn.textContent = "✕ Reject";
+    rejectBtn.style.cssText = "background:#cc0000;color:white;padding:10px 15px;border:0;border-radius:6px;margin:5px;";
+
+    rejectBtn.onclick = () => rejectProduct(product.id);
+
+    card.append(approveBtn, rejectBtn);
+}
+
+        if (product.image_url) {
+            const image = document.createElement("img");
+            image.src = product.image_url;
+            image.alt = product.name;
+            image.style.cssText = "width:120px;border-radius:8px;";
+            card.appendChild(image);
+        }
+
+        list.appendChild(card);
+    });
+}
+
+// APPROVE PRODUCT
+async function approveProduct(productId) {
+    const { error } = await supabaseClient
+        .from("products")
+        .update({ status: "approved" })
+        .eq("id", productId);
+
+    if (error) {
+        alert("Approval failed: " + error.message);
+        return;
+    }
+
+    alert("Product approved successfully!");
+    loadAdminProducts();
+}
+
+// REJECT PRODUCT
+async function rejectProduct(productId) {
+    const confirmed = confirm("Are you sure you want to reject this product?");
+
+    if (!confirmed) return;
+
+    const { error } = await supabaseClient
+        .from("products")
+        .update({ status: "rejected" })
+        .eq("id", productId);
+
+    if (error) {
+        alert("Rejection failed: " + error.message);
+        return;
+    }
+
+    alert("Product rejected successfully!");
+    loadAdminProducts();
+}
+// MAKE TEXT SAFE BEFORE SHOWING IT ON THE PAGE
+function escapeHTML(text) {
+    const d = document.createElement("div");
+    d.textContent = text;
+    return d.innerHTML;
+}
+// SHOW THE SELLER LOGIN BOX
+function showSellerLogin() {
+    const box = document.getElementById("sellerAuth");
+    box.style.display = "block";
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+// CHECK IF SOMEONE IS ALREADY LOGGED IN WHEN THE PAGE LOADS
+async function checkExistingLogin() {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+
+    if (!session) {
+        return;
+    }
+
+    document.getElementById("sellerAuth").style.display = "none";
+    document.getElementById("sellBtn").style.display = "none";
+
+    const { data: isAdmin } = await supabaseClient.rpc("is_admin");
+
+    if (isAdmin) {
+        document.getElementById("adminDashboard").style.display = "block";
+        loadAdminProducts();
+    } else {
+        document.getElementById("sellerDashboard").style.display = "block";
+    }
+}
+// SEND PASSWORD RESET EMAIL
+async function sendResetEmail() {
+    const email = document.getElementById("sellerEmail").value.trim();
+    const message = document.getElementById("sellerAuthMessage");
+
+    if (!email) {
+        message.textContent = "Type your email above first.";
+        return;
+    }
+
+    await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + window.location.pathname
+    });
+
+    message.textContent = "If that email has an account, a reset link has been sent.";
+}
+// UPDATE GHANAMARKET ACCOUNT PASSWORD
+async function updateMyPassword() {
+    const newPassword = document.getElementById("newPassword").value;
+    const message = document.getElementById("passwordResetMessage");
+
+    if (newPassword.length < 8) {
+        message.textContent = "Password must be at least 8 characters.";
+        return;
+    }
+
+    const { error } = await supabaseClient.auth.updateUser({
+        password: newPassword
+    });
+
+    if (error) {
+        message.textContent = "Password update failed: " + error.message;
+        return;
+    }
+
+    message.textContent = "Your password has been updated successfully!";
+}
+async function adminLogout() {
+    await supabaseClient.auth.signOut();
+    location.reload();
+}
+  </script>
+
+<!-- GHANAMARKET ADMIN DASHBOARD -->
+<section id="adminDashboard" style="display:none; max-width:1200px; margin:30px auto; padding:25px; background:#fff; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.08);">
+
+    <h2 style="color:#00843d; font-size:28px;">🇬🇭 GhanaMarket Admin</h2>
+
+    <p style="color:#666;">Manage your marketplace and review seller submissions.</p>
+
+    <div style="display:flex; gap:15px; flex-wrap:wrap; margin:25px 0;">
+
+        <div style="flex:1; min-width:180px; padding:20px; background:#e8f5ec; border-radius:10px;">
+            <h3>Total Products</h3>
+            <p id="adminTotalProducts" style="font-size:28px; font-weight:bold;">0</p>
+        </div>
+
+        <div style="flex:1; min-width:180px; padding:20px; background:#fff5d6; border-radius:10px;">
+            <h3>Pending Approval</h3>
+            <p id="adminPendingProducts" style="font-size:28px; font-weight:bold;">0</p>
+        </div>
+
+        <div style="flex:1; min-width:180px; padding:20px; background:#e8f0ff; border-radius:10px;">
+            <h3>Approved Products</h3>
+            <p id="adminApprovedProducts" style="font-size:28px; font-weight:bold;">0</p>
+        </div>
+
+    </div>
+
+    <h3 style="margin-top:30px;">📦 Product Submissions</h3>
+
+    <div id="adminProductList">
+        Loading products...
+    </div>
+
+    <button type="button" onclick="adminLogout()" style="background:#cc0000; color:white; padding:12px 20px; border:none; border-radius:6px; margin-top:25px;">
+        Log Out
+    </button>
+
+</section>
+<!-- GHANAMARKET PASSWORD RESET -->
+<section id="passwordResetSection" style="display:none; max-width:450px; margin:50px auto; padding:25px; background:white; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+
+    <h2 style="color:#00843d;">Reset Your Password</h2>
+
+    <p>Enter your new password below.</p>
+
+    <input
+        type="password"
+        id="newPassword"
+        placeholder="Enter new password"
+        style="width:100%; padding:12px; margin:10px 0; box-sizing:border-box;"
+    >
+
+    <button
+        onclick="updateMyPassword()"
+        style="background:#00843d; color:white; padding:12px 20px; border:0; border-radius:6px;">
+        Update Password
+    </button>
+
+    <p id="passwordResetMessage"></p>
+
+</section>
+</body>
+</html>
