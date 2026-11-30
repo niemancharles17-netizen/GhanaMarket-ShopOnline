@@ -1442,6 +1442,12 @@ function escapeHTML(text) {
     d.textContent = text;
     return d.innerHTML;
 }
+// SHOW THE SELLER LOGIN BOX
+function showSellerLogin() {
+    const box = document.getElementById("sellerAuth");
+    box.style.display = "block";
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 // SEND PASSWORD RESET EMAIL
 async function sendResetEmail() {
     const email = document.getElementById("sellerEmail").value.trim();
