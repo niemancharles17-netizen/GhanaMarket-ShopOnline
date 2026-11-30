@@ -307,7 +307,52 @@ background: #ffcc00;
         order: 4;
       }
     }
-  </style>
+     /* SELLER DASHBOARD LOOK */
+    #sellerDashboard {
+      background: linear-gradient(180deg, #eef3f9, #ffffff) !important;
+      border: 1px solid #d5deea;
+      box-shadow: 0 4px 15px rgba(30, 95, 168, 0.12);
+    }
+
+    #sellerDashboard h2 {
+      color: #1e5fa8;
+      margin-bottom: 15px;
+    }
+
+    #sellerDashboard h3 {
+      color: #44546a;
+      margin: 20px 0 10px;
+    }
+
+    #sellerDashboard input,
+    #sellerDashboard textarea {
+      background: #f7f9fc;
+      border: 1px solid #c5d0de;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    #sellerDashboard textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    #sellerDashboard button[onclick="addProduct()"] {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1e5fa8, #3b82c4);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #sellerDashboard button[onclick="addProduct()"]:hover {
+      background: linear-gradient(135deg, #174a85, #2f6fae);
+    }
+ </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
