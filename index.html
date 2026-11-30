@@ -1040,6 +1040,7 @@ const { error } = await supabaseClient
     document.getElementById("productImage").value = "";
 }
 loadProducts();
+checkExistingLogin();
   function searchProducts() {
 
       const search =
@@ -1447,6 +1448,26 @@ function showSellerLogin() {
     const box = document.getElementById("sellerAuth");
     box.style.display = "block";
     box.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+// CHECK IF SOMEONE IS ALREADY LOGGED IN WHEN THE PAGE LOADS
+async function checkExistingLogin() {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+
+    if (!session) {
+        return;
+    }
+
+    document.getElementById("sellerAuth").style.display = "none";
+    document.getElementById("sellBtn").style.display = "none";
+
+    const { data: isAdmin } = await supabaseClient.rpc("is_admin");
+
+    if (isAdmin) {
+        document.getElementById("adminDashboard").style.display = "block";
+        loadAdminProducts();
+    } else {
+        document.getElementById("sellerDashboard").style.display = "block";
+    }
 }
 // SEND PASSWORD RESET EMAIL
 async function sendResetEmail() {
