@@ -352,7 +352,53 @@ background: #ffcc00;
     #sellerDashboard button[onclick="addProduct()"]:hover {
       background: linear-gradient(135deg, #174a85, #2f6fae);
     }
- </style>
+     /* TRUST BOXES LOOK */
+    #returns, #contact {
+      border-top: 5px solid #00843d;
+      line-height: 1.6;
+    }
+
+    #returns h2, #contact h2 {
+      font-size: 26px;
+    }
+
+    #returns h3 {
+      color: #00843d;
+      font-size: 17px;
+      padding-left: 10px;
+      border-left: 4px solid #ffcc00;
+    }
+
+    #returns p, #returns li {
+      color: #444;
+      font-size: 15px;
+    }
+
+    #returns ul {
+      list-style: none;
+    }
+
+    #returns li {
+      padding: 6px 0 6px 28px;
+      position: relative;
+    }
+
+    #returns li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #00843d;
+      font-weight: bold;
+    }
+
+    #contact a {
+      text-decoration: none;
+    }
+
+    #contact a:hover {
+      text-decoration: underline;
+    }
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
