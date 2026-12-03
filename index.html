@@ -787,7 +787,7 @@ let cart = [];
     /*
       ADD PRODUCT TO CART
     */
-    function addToCart(name, price) {
+    function addToCart(name, price, sellerId) {
 
       const existingItem = cart.find(
         item => item.name === name
@@ -802,7 +802,8 @@ let cart = [];
         cart.push({
           name: name,
           price: price,
-          quantity: 1
+          quantity: 1,
+          sellerId: sellerId || null
         });
 
       }
