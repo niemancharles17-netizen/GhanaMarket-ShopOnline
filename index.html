@@ -1656,6 +1656,46 @@ async function checkExistingLogin() {
         document.getElementById("sellerDashboard").style.display = "block";
     }
 }
+// SAVE THE ORDER IN THE DATABASE (ONE ORDER PER SELLER)
+async function saveOrders(customerName, phone, deliveryPlace) {
+    const groups = {};
+
+    cart.forEach(function(item) {
+        const key = item.sellerId || "none";
+
+        if (!groups[key]) {
+            groups[key] = { sellerId: item.sellerId || null, items: [], total: 0 };
+        }
+
+        groups[key].items.push({
+            name: item.name,
+            price: item.price,
+            quantity: item.quantity
+        });
+
+        groups[key].total += item.price * item.quantity;
+    });
+
+    const rows = Object.values(groups).map(function(g) {
+        return {
+            buyer_name: customerName,
+            buyer_phone: phone,
+            delivery_location: deliveryPlace,
+            seller_id: g.sellerId,
+            items: g.items,
+            total: g.total
+        };
+    });
+
+    const { error } = await supabaseClient.from("orders").insert(rows);
+
+    if (error) {
+        console.error("Order save error:", error);
+        return false;
+    }
+
+    return true;
+}
 // SEND PASSWORD RESET EMAIL
 async function sendResetEmail() {
     const email = document.getElementById("sellerEmail").value.trim();
