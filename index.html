@@ -1416,7 +1416,7 @@ function checkout() {
     checkoutBox.remove();
   };
 
-  document.getElementById("placeOrderBtn").onclick = function() {
+  document.getElementById("placeOrderBtn").onclick = async function() {
     const customerName =
       document.getElementById("checkoutName").value.trim();
 
@@ -1446,6 +1446,8 @@ showNotice("Please complete all delivery details.");
       "https://wa.me/233599781458?text=" +
       encodeURIComponent(message);
 
+        document.getElementById("placeOrderBtn").disabled = true;
+    await saveOrders(customerName, phone, location);
     window.location.href = whatsappURL;
   };
 }
