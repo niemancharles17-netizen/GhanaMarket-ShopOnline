@@ -1066,7 +1066,7 @@ async function loadProducts() {
         button.textContent = "Add to Cart";
 
         button.onclick = function() {
-            addToCart(product.name, Number(product.price || 0));
+        addToCart(product.name, Number(product.price || 0), product.seller_id);
         };
 
         info.appendChild(title);
