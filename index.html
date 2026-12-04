@@ -1752,6 +1752,20 @@ async function loadAdminOrders() {
         list.appendChild(card);
     });
 }
+// CHANGE AN ORDER'S STATUS (ADMIN ONLY)
+async function updateOrderStatus(orderId, newStatus) {
+    const { error } = await supabaseClient
+        .from("orders")
+        .update({ status: newStatus })
+        .eq("id", orderId);
+
+    if (error) {
+        alert("Could not update order: " + error.message);
+        return;
+    }
+
+    loadAdminOrders();
+}
 // SEND PASSWORD RESET EMAIL
 async function sendResetEmail() {
     const email = document.getElementById("sellerEmail").value.trim();
