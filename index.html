@@ -1692,6 +1692,7 @@ async function saveOrders(customerName, phone, deliveryPlace) {
         const { error } = await supabaseClient.from("orders").insert(rows, { returning: "minimal" });
     if (error) {
         console.error("Order save error:", error);
+        alert("Order save error: " + error.message);
         return false;
     }
 
