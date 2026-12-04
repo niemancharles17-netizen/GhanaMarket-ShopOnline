@@ -1140,6 +1140,7 @@ if (adminCheckError) {
 if (isAdmin) {
     document.getElementById("adminDashboard").style.display = "block";
 loadAdminProducts();
+loadAdminOrders();
 } else {
     document.getElementById("sellerDashboard").style.display = "block";
 }
@@ -1654,6 +1655,7 @@ async function checkExistingLogin() {
     if (isAdmin) {
         document.getElementById("adminDashboard").style.display = "block";
         loadAdminProducts();
+        loadAdminOrders();
     } else {
         document.getElementById("sellerDashboard").style.display = "block";
     }
