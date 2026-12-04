@@ -1148,6 +1148,7 @@ loadAdminProducts();
 loadAdminOrders();
 } else {
     document.getElementById("sellerDashboard").style.display = "block";
+    loadSellerOrders();
 }
 
 document.getElementById("sellerAuth").style.display = "none";
@@ -1663,6 +1664,7 @@ async function checkExistingLogin() {
         loadAdminOrders();
     } else {
         document.getElementById("sellerDashboard").style.display = "block";
+        loadSellerOrders();
     }
 }
 // SAVE THE ORDER IN THE DATABASE (ONE ORDER PER SELLER)
