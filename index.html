@@ -1786,6 +1786,65 @@ async function updateOrderStatus(orderId, newStatus) {
 
     loadAdminOrders();
 }
+// LOAD A SELLER'S OWN ORDERS
+async function loadSellerOrders() {
+    const list = document.getElementById("sellerOrderList");
+    list.textContent = "Loading orders...";
+
+    const { data: { user } } = await supabaseClient.auth.getUser();
+
+    if (!user) {
+        list.textContent = "Please log in to see your orders.";
+        return;
+    }
+
+    const { data, error } = await supabaseClient
+        .from("orders")
+        .select("id, created_at, buyer_name, buyer_phone, delivery_location, items, total, status")
+        .eq("seller_id", user.id)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        list.textContent = "Error loading orders: " + error.message;
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        list.textContent = "No orders yet.";
+        return;
+    }
+
+    list.innerHTML = "";
+
+    data.forEach(function(order) {
+        const card = document.createElement("div");
+        card.style.cssText = "padding:15px;margin:15px 0;border:1px solid #ddd;border-radius:10px;background:white;";
+
+        const title = document.createElement("h4");
+        title.textContent = "Order #" + order.id + " - " + new Date(order.created_at).toLocaleString();
+
+        const buyer = document.createElement("p");
+        buyer.textContent = "Buyer: " + order.buyer_name + " | " + order.buyer_phone;
+
+        const place = document.createElement("p");
+        place.textContent = "Delivery: " + order.delivery_location;
+
+        const items = document.createElement("p");
+        items.textContent = "Items: " + order.items.map(function(i) {
+            return i.name + " x" + i.quantity;
+        }).join(", ");
+
+        const total = document.createElement("p");
+        total.textContent = "Total: GH₵ " + order.total;
+
+        const status = document.createElement("p");
+        status.style.fontWeight = "bold";
+        status.textContent = "Status: " + order.status;
+
+        card.append(title, buyer, place, items, total, status);
+        list.appendChild(card);
+    });
+}
 // SEND PASSWORD RESET EMAIL
 async function sendResetEmail() {
     const email = document.getElementById("sellerEmail").value.trim();
