@@ -1749,6 +1749,21 @@ async function loadAdminOrders() {
         status.textContent = "Status: " + order.status;
 
         card.append(title, buyer, place, items, total, status);
+        ["confirmed", "delivered", "problem"].forEach(function(s) {
+            if (order.status === s) {
+                return;
+            }
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = "Mark " + s;
+            btn.style.cssText = "background:#1e5fa8;color:white;padding:8px 12px;border:0;border-radius:6px;margin:5px 5px 0 0;cursor:pointer;";
+            btn.onclick = function() {
+                updateOrderStatus(order.id, s);
+            };
+
+            card.appendChild(btn);
+        });
         list.appendChild(card);
     });
 }
