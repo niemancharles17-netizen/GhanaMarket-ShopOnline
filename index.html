@@ -398,6 +398,53 @@ background: #ffcc00;
     #contact a:hover {
       text-decoration: underline;
     }
+    /* ORDER CARDS LOOK */
+    #adminOrderList > div,
+    #sellerOrderList > div {
+      background: white !important;
+      border: 1px solid #d5deea !important;
+      border-left: 5px solid #1e5fa8 !important;
+      border-radius: 12px !important;
+      padding: 18px !important;
+      margin: 15px 0 !important;
+      box-shadow: 0 3px 12px rgba(30, 95, 168, 0.1);
+      line-height: 1.6;
+    }
+
+    #adminOrderList h4,
+    #sellerOrderList h4 {
+      color: #1e5fa8;
+      font-size: 16px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e3e9f2;
+    }
+
+    #adminOrderList p,
+    #sellerOrderList p {
+      color: #444;
+      font-size: 14px;
+      margin: 4px 0;
+    }
+
+    #adminOrderList p:nth-of-type(4),
+    #sellerOrderList p:nth-of-type(4) {
+      color: #00843d;
+      font-size: 17px;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    #adminOrderList p:nth-of-type(5),
+    #sellerOrderList p:nth-of-type(5) {
+      display: inline-block;
+      margin: 8px 0 4px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: #e8f0ff;
+      color: #1e5fa8;
+      font-size: 13px;
+    }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
