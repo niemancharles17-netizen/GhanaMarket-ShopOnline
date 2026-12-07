@@ -1762,7 +1762,7 @@ async function loadAdminOrders() {
 
     const { data, error } = await supabaseClient
         .from("orders")
-        .select("id, created_at, buyer_name, buyer_phone, delivery_location, items, total, status")
+        .select("id, created_at, buyer_name, buyer_phone, delivery_location, items, total, status, driver_name, driver_phone")
         .order("created_at", { ascending: false });
 
     if (error) {
@@ -1803,7 +1803,7 @@ async function loadAdminOrders() {
         status.textContent = "Status: " + order.status;
 
         card.append(title, buyer, place, items, total, status);
-        ["confirmed", "delivered", "problem"].forEach(function(s) {
+        ["confirmed", "out_for_delivery", "delivered", "problem"].forEach(function(s) {
             if (order.status === s) {
                 return;
             }
@@ -1818,7 +1818,28 @@ async function loadAdminOrders() {
 
             card.appendChild(btn);
         });
-        list.appendChild(card);
+                const driverName = document.createElement("input");
+        driverName.type = "text";
+        driverName.placeholder = "Driver name";
+        driverName.value = order.driver_name || "";
+        driverName.style.cssText = "display:block;width:100%;padding:8px;margin-top:12px;border:1px solid #c5d0de;border-radius:6px;";
+
+        const driverPhone = document.createElement("input");
+        driverPhone.type = "tel";
+        driverPhone.placeholder = "Driver phone";
+        driverPhone.value = order.driver_phone || "";
+        driverPhone.style.cssText = "display:block;width:100%;padding:8px;margin-top:8px;border:1px solid #c5d0de;border-radius:6px;";
+
+        const saveDriver = document.createElement("button");
+        saveDriver.type = "button";
+        saveDriver.textContent = "Save driver details";
+        saveDriver.style.cssText = "background:#00843d;color:white;padding:8px 12px;border:0;border-radius:6px;margin-top:8px;cursor:pointer;";
+        saveDriver.onclick = function() {
+            saveDriverDetails(order.id, driverName.value.trim(), driverPhone.value.trim());
+        };
+
+        card.append(driverName, driverPhone, saveDriver);
+       list.appendChild(card);
     });
 }
 // CHANGE AN ORDER'S STATUS (ADMIN ONLY)
@@ -1893,6 +1914,20 @@ async function loadSellerOrders() {
         card.append(title, buyer, place, items, total, status);
         list.appendChild(card);
     });
+}
+// SAVE DRIVER DETAILS ON AN ORDER (ADMIN ONLY)
+async function saveDriverDetails(orderId, name, phone) {
+    const { error } = await supabaseClient
+        .from("orders")
+        .update({ driver_name: name, driver_phone: phone })
+        .eq("id", orderId);
+
+    if (error) {
+        alert("Could not save driver details: " + error.message);
+        return;
+    }
+
+    loadAdminOrders();
 }
 // SEND PASSWORD RESET EMAIL
 async function sendResetEmail() {
