@@ -1810,7 +1810,7 @@ async function loadAdminOrders() {
 
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.textContent = "Mark " + s;
+            btn.textContent = "Mark " + s.replace(/_/g, " ");
             btn.style.cssText = "background:#1e5fa8;color:white;padding:8px 12px;border:0;border-radius:6px;margin:5px 5px 0 0;cursor:pointer;";
             btn.onclick = function() {
                 updateOrderStatus(order.id, s);
