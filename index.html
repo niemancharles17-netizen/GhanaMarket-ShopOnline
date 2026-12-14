@@ -1870,7 +1870,7 @@ async function loadSellerOrders() {
 
     const { data, error } = await supabaseClient
         .from("orders")
-        .select("id, created_at, buyer_name, buyer_phone, delivery_location, items, total, status")
+        .select("id, created_at, buyer_name, buyer_phone, delivery_location, items, total, status, driver_name, driver_phone")
         .eq("seller_id", user.id)
         .order("created_at", { ascending: false });
 
@@ -1912,7 +1912,53 @@ async function loadSellerOrders() {
         status.textContent = "Status: " + order.status;
 
         card.append(title, buyer, place, items, total, status);
-        list.appendChild(card);
+              if (order.status === "delivered" || order.status === "problem") {
+            const closed = document.createElement("p");
+            closed.textContent = "This order is closed. Contact GhanaMarket if something needs fixing.";
+            card.appendChild(closed);
+        } else {
+            const sDriverName = document.createElement("input");
+            sDriverName.type = "text";
+            sDriverName.placeholder = "Rider name";
+            sDriverName.value = order.driver_name || "";
+            sDriverName.style.cssText = "display:block;width:100%;padding:8px;margin-top:12px;border:1px solid #c5d0de;border-radius:6px;";
+
+            const sDriverPhone = document.createElement("input");
+            sDriverPhone.type = "tel";
+            sDriverPhone.placeholder = "Rider phone";
+            sDriverPhone.value = order.driver_phone || "";
+            sDriverPhone.style.cssText = "display:block;width:100%;padding:8px;margin-top:8px;border:1px solid #c5d0de;border-radius:6px;";
+
+            const sSave = document.createElement("button");
+            sSave.type = "button";
+            sSave.textContent = "Save rider details";
+            sSave.style.cssText = "background:#00843d;color:white;padding:8px 12px;border:0;border-radius:6px;margin:8px 8px 0 0;cursor:pointer;";
+            sSave.onclick = function() {
+                updateSellerOrder(order.id, {
+                    driver_name: sDriverName.value.trim(),
+                    driver_phone: sDriverPhone.value.trim()
+                });
+            };
+
+            card.append(sDriverName, sDriverPhone, sSave);
+
+            ["confirmed", "out_for_delivery"].forEach(function(s) {
+                if (order.status === s) {
+                    return;
+                }
+
+                const sBtn = document.createElement("button");
+                sBtn.type = "button";
+                sBtn.textContent = "Mark " + s.replace(/_/g, " ");
+                sBtn.style.cssText = "background:#1e5fa8;color:white;padding:8px 12px;border:0;border-radius:6px;margin:8px 8px 0 0;cursor:pointer;";
+                sBtn.onclick = function() {
+                    updateSellerOrder(order.id, { status: s });
+                };
+
+                card.appendChild(sBtn);
+            });
+        }
+  list.appendChild(card);
     });
 }
 // SAVE DRIVER DETAILS ON AN ORDER (ADMIN ONLY)
@@ -1928,6 +1974,20 @@ async function saveDriverDetails(orderId, name, phone) {
     }
 
     loadAdminOrders();
+}
+// SELLER UPDATES THEIR OWN ORDER (RIDER DETAILS OR STATUS)
+async function updateSellerOrder(orderId, changes) {
+    const { error } = await supabaseClient
+        .from("orders")
+        .update(changes)
+        .eq("id", orderId);
+
+    if (error) {
+        alert("Could not update order: " + error.message);
+        return;
+    }
+
+    loadSellerOrders();
 }
 // SEND PASSWORD RESET EMAIL
 async function sendResetEmail() {
